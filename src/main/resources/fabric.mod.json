@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "moxvisual",
+  "version": "${version}",
+  "name": "MoX Visual",
+  "description": "Визуальный мод с гладким меню (правый Shift).",
+  "authors": ["MoX"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["moxvisual.MoXVisual"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

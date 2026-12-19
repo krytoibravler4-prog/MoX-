@@ -45,6 +45,12 @@ public final class Marks {
         }
         LIST.add(m);
         if (LIST.size() > 16) LIST.remove(0);
+        Module g = MoXVisual.get("gps");
+        if (g != null && g.getBool("follow")) {
+            g.setStr("x", String.valueOf((int) m.pos.x));
+            g.setStr("z", String.valueOf((int) m.pos.z));
+            Config.save();
+        }
         Island.push("Метка", "поставлена");
     }
 
@@ -68,9 +74,9 @@ public final class Marks {
             Ui.circle(c, x, y, 4, col);
             Ui.circle(c, x, y, 2, 0xFFFFFFFF);
             String t = m.label + "  " + String.format(Locale.ROOT, "%.0f м", dist);
-            int w = mc.textRenderer.getWidth(t) + 10;
+            int w = Ui.w(mc.textRenderer, t) + 10;
             Ui.rrect(c, x - w / 2, y - 22, w, 13, 4, 0xB8101018);
-            c.drawText(mc.textRenderer, t, x - w / 2 + 5, y - 19, 0xFFF2F2F7, true);
+            Ui.text(c, mc.textRenderer, t, x - w / 2 + 5, y - 19, 0xFFF2F2F7, true);
         }
     }
 }

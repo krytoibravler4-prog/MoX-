@@ -157,6 +157,10 @@ public final class Combat {
                     k.t0 = now;
                     KILLS.add(k);
                     if (KILLS.size() > 8) KILLS.remove(0);
+                    Module ke = MoXVisual.get("killeffect");
+                    if (ke != null && ke.enabled && (!ke.getBool("players") || le instanceof net.minecraft.entity.player.PlayerEntity)) {
+                        KillFx.start(le.getX(), le.getY(), le.getZ(), ke.getInt("mode"), ke.getInt("power"));
+                    }
                 }
             }
         }
@@ -218,9 +222,9 @@ public final class Combat {
             if (a < 0.08f) continue;
             int x = m.x + p.ox;
             int y = m.y - (int) (age / 1100f * 28f);
-            ctx.drawText(mc.textRenderer, p.text, x, y, Ui.alpha(p.color, a), true);
+            Ui.text(ctx, mc.textRenderer, p.text, x, y, Ui.alpha(p.color, a), true);
         }
-        if (!any && preview) ctx.drawText(mc.textRenderer, "-4.5", m.x, m.y, GOLD, true);
+        if (!any && preview) Ui.text(ctx, mc.textRenderer, "-4.5", m.x, m.y, GOLD, true);
         m.bx = m.x - 36;
         m.by = m.y - 8;
         m.bw = 80;

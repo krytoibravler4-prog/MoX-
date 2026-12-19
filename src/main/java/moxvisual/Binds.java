@@ -32,6 +32,7 @@ public final class Binds {
         ACTIONS.add(menu);
         ACTIONS.add(new Action("mark", "Поставить метку", GLFW.GLFW_KEY_G, Marks::place));
         ACTIONS.add(new Action("clearmarks", "Очистить метки", -1, Marks::clear));
+        ACTIONS.add(new Action("zoom", "Приблизить (Zoom)", GLFW.GLFW_KEY_C, () -> {}));
         for (Module m : MoXVisual.MODULES) {
             ACTIONS.add(new Action("toggle." + m.id, "Вкл/выкл: " + m.name, -1, () -> {
                 m.enabled = !m.enabled;
@@ -39,6 +40,11 @@ public final class Binds {
                 Config.save();
             }));
         }
+    }
+
+    public static Action find(String id) {
+        for (Action a : ACTIONS) if (a.id.equals(id)) return a;
+        return null;
     }
 
     public static void tick(MinecraftClient mc) {

@@ -15,6 +15,7 @@ public final class Particles {
         double x, y, z, vx, vy, vz, size, grav;
         long born;
         int life, color, shape;
+        int[] art;
         boolean rainbow;
         float seed;
     }
@@ -40,6 +41,7 @@ public final class Particles {
             p.life = Math.max(100, s.life * 50);
             p.born = System.currentTimeMillis();
             p.shape = s.shape;
+            p.art = s.art;
             p.rainbow = s.rainbow();
             p.color = s.baseColor();
             p.seed = (float) Math.random();
@@ -48,9 +50,20 @@ public final class Particles {
         while (LIST.size() > 700) LIST.remove(0);
     }
 
-    public static void shape(DrawContext c, int x, int y, int s, int shape, int col) {
+    public static void shape(DrawContext c, int x, int y, int s, int shape, int col, int[] art) {
         int h = s / 2;
-        if (shape == 1) {
+        if (shape == 3 && art != null) {
+            int g = ParticleStyle.GRID;
+            int cell = Math.max(1, s / g);
+            float af = ((col >>> 24) & 0xFF) / 255f;
+            int ox = x - g * cell / 2, oy = y - g * cell / 2;
+            for (int j = 0; j < g; j++) {
+                for (int i = 0; i < g; i++) {
+                    int v = art[j * g + i];
+                    if (v != 0) c.fill(ox + i * cell, oy + j * cell, ox + (i + 1) * cell, oy + (j + 1) * cell, Ui.alpha(v, af));
+                }
+            }
+        } else if (shape == 1) {
             Ui.circle(c, x, y, Math.max(1, h), col);
         } else if (shape == 2) {
             c.fill(x - h - 1, y, x + h + 2, y + 1, col);
@@ -81,9 +94,11 @@ public final class Particles {
             double[] s = Proj.to(p.x, p.y, p.z);
             if (s == null) continue;
             float a = Math.min(1f, (1f - (float) age / p.life) * 1.6f);
-            int px = (int) Math.max(1, Math.min(10, p.size * Proj.pxScale / s[2]));
+            int lim = p.shape == 3 ? 24 : 10;
+            double kk = p.shape == 3 ? 2.4 : 1.0;
+            int px = (int) Math.max(1, Math.min(lim, p.size * kk * Proj.pxScale / s[2]));
             int col = p.rainbow ? ParticleStyle.hsv((float) (ms / 700.0) + p.seed) : p.color;
-            shape(c, (int) s[0], (int) s[1], px, p.shape, Ui.alpha(col, a));
+            shape(c, (int) s[0], (int) s[1], px, p.shape, Ui.alpha(col, a), p.art);
         }
     }
 
@@ -92,6 +107,7 @@ public final class Particles {
         double x, y, vx, vy, g;
         long born;
         int life, size, color, shape;
+        int[] art;
         boolean rainbow;
         float seed;
     }
@@ -123,6 +139,8 @@ public final class Particles {
                 q.color = s.baseColor();
                 q.rainbow = s.rainbow();
                 q.shape = s.shape;
+                q.art = s.art;
+                if (s.shape == 3) q.size *= 3;
                 q.seed = (float) Math.random();
                 PRE.add(q);
             }
@@ -141,7 +159,7 @@ public final class Particles {
             if (q.x < bx + 2 || q.x > bx + bw - 2 || q.y < by + 2 || q.y > by + bh - 2) continue;
             float a = Math.min(1f, (1f - (float) age / q.life) * 1.6f);
             int col = q.rainbow ? ParticleStyle.hsv((float) (ms / 700.0) + q.seed) : q.color;
-            shape(c, (int) q.x, (int) q.y, q.size, q.shape, Ui.alpha(col, a));
+            shape(c, (int) q.x, (int) q.y, q.size, q.shape, Ui.alpha(col, a), q.art);
         }
     }
 }

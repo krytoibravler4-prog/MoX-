@@ -10,6 +10,7 @@
   "entrypoints": {
     "client": ["moxvisual.MoXVisual"]
   },
+  "mixins": ["moxvisual.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.14",
     "minecraft": "1.21.4",

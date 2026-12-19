@@ -1,0 +1,4 @@
+Шрифты, встроенные в мод (assets/moxvisual/font), распространяются по лицензии SIL Open Font License 1.1 (https://openfontlicense.org):
+- Montserrat (Julieta Ulanovsky и др.)
+- Fira Sans (The Mozilla Foundation, Carrois Apps)
+- Carlito (Łukasz Dziedzic)

@@ -1,6 +1,14 @@
 package moxvisual;
 
+import net.minecraft.client.font.TextRenderer;
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.OrderedText;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
 
 public final class Ui {
     private Ui() {}
@@ -108,5 +116,68 @@ public final class Ui {
             int x = x1 + dx * i / n, y = y1 + dy * i / n;
             c.fill(x, y, x + th, y + th, color);
         }
+    }
+
+    // ---------- шрифт: гладкий векторный (Carlito) или обычный Minecraft ----------
+    public static final String[] FONT_NAMES = {"Montserrat", "Fira Sans", "Carlito", "Minecraft"};
+    private static final Identifier[] FONT_IDS = {
+            Identifier.of("moxvisual", "ui0"), Identifier.of("moxvisual", "ui1"), Identifier.of("moxvisual", "ui2")
+    };
+    public static int fontIdx = 0;
+
+    // ---------- плавная подсветка (SmoothButtons) ----------
+    private static final Map<String, Float> HOV = new HashMap<>();
+    public static float dt = 0.016f;
+
+    public static float hv(String key, boolean h) {
+        float t = h ? 1f : 0f;
+        float cur = HOV.getOrDefault(key, 0f);
+        cur = MoXVisual.on("smoothbuttons") ? cur + (t - cur) * Math.min(1f, dt * 16f) : t;
+        HOV.put(key, cur);
+        return cur;
+    }
+
+    private static boolean custom() {
+        return fontIdx >= 0 && fontIdx < FONT_IDS.length;
+    }
+
+    public static Text t(String s) {
+        MutableText x = Text.literal(s);
+        return custom() ? x.styled(st -> st.withFont(FONT_IDS[fontIdx])) : x;
+    }
+
+    /** Заголовок: свои шрифты уже жирные, а у обычного шрифта Minecraft включаем жирность. */
+    public static Text b(String s) {
+        MutableText x = Text.literal(s);
+        return custom() ? x.styled(st -> st.withFont(FONT_IDS[fontIdx])) : x.formatted(Formatting.BOLD);
+    }
+
+    private static Text f(Text t) {
+        return custom() ? t.copy().styled(st -> st.withFont(FONT_IDS[fontIdx])) : t;
+    }
+
+    public static void text(DrawContext c, TextRenderer tr, String s, int x, int y, int color, boolean shadow) {
+        c.drawText(tr, t(s), x, y, color, shadow);
+    }
+
+    public static void text(DrawContext c, TextRenderer tr, Text s, int x, int y, int color, boolean shadow) {
+        c.drawText(tr, f(s), x, y, color, shadow);
+    }
+
+    public static void text(DrawContext c, TextRenderer tr, OrderedText s, int x, int y, int color, boolean shadow) {
+        c.drawText(tr, s, x, y, color, shadow);
+    }
+
+    public static int w(TextRenderer tr, String s) {
+        return tr.getWidth(t(s));
+    }
+
+    public static int w(TextRenderer tr, Text s) {
+        return tr.getWidth(f(s));
+    }
+
+    public static String trim(TextRenderer tr, String s, int width) {
+        while (!s.isEmpty() && w(tr, s) > width) s = s.substring(0, s.length() - 1);
+        return s;
     }
 }

@@ -8,10 +8,13 @@ public final class ParticleStyle {
     public static final String[] COLOR_NAMES = {
             "Золотой", "Красный", "Оранж.", "Белый", "Синий", "Голубой", "Зелёный", "Фиолет.", "Розовый", "Радуга"
     };
-    public static final String[] SHAPES = {"Квадрат", "Круг", "Крест"};
+    public static final String[] SHAPES = {"Квадрат", "Круг", "Крест", "Рисунок"};
+    public static final int GRID = 10;
 
     public final String name;
     public int color, size, life, count, speed, gravity, shape;
+    /** Рисунок частицы GRID x GRID, ARGB (0 — прозрачно). */
+    public int[] art = new int[GRID * GRID];
 
     private ParticleStyle(String name, int color, int size, int life, int count, int speed, int gravity, int shape) {
         this.name = name;
@@ -30,6 +33,20 @@ public final class ParticleStyle {
             new ParticleStyle("Крит", 1, 4, 18, 16, 5, 3, 1),
             new ParticleStyle("Блок", 3, 2, 12, 6, 3, 4, 0)
     };
+
+    public boolean artEmpty() {
+        for (int v : art) if (v != 0) return false;
+        return true;
+    }
+
+    /** Заготовка-сердечко, чтобы было с чего начать. */
+    public void fillHeart() {
+        String[] m = {
+                "..........", ".XX....XX.", "XXXX..XXXX", "XXXXXXXXXX", "XXXXXXXXXX",
+                ".XXXXXXXX.", "..XXXXXX..", "...XXXX...", "....XX....", ".........."};
+        for (int y = 0; y < GRID; y++)
+            for (int x = 0; x < GRID; x++) art[y * GRID + x] = m[y].charAt(x) == 'X' ? 0xFFFF5C8A : 0;
+    }
 
     public boolean rainbow() {
         return color >= COLORS.length;

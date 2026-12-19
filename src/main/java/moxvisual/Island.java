@@ -40,8 +40,8 @@ public final class Island {
         float k = Math.max(0f, Math.min(in, out));
         k = k * k * (3f - 2f * k);
 
-        int tw = mc.textRenderer.getWidth(t);
-        int sw2 = mc.textRenderer.getWidth("  " + s);
+        int tw = Ui.w(mc.textRenderer, t);
+        int sw2 = Ui.w(mc.textRenderer, "  " + s);
         int fullW = Math.min(BOX_W + 60, tw + sw2 + 32);
         int w = (int) (fullW * (0.6f + 0.4f * k));
         int h = BOX_H;
@@ -52,8 +52,8 @@ public final class Island {
         Ui.rrect(ctx, x, y, w, h, 11, Ui.alpha(0xF0101018, k));
         if (k > 0.7f) {
             Ui.circle(ctx, x + 11, y + 11, 3, m.color());
-            ctx.drawText(mc.textRenderer, t, x + 20, y + 7, m.color(), true);
-            ctx.drawText(mc.textRenderer, "  " + s, x + 20 + tw, y + 7, 0xFFF2F2F7, true);
+            Ui.text(ctx, mc.textRenderer, t, x + 20, y + 7, m.color(), true);
+            Ui.text(ctx, mc.textRenderer, "  " + s, x + 20 + tw, y + 7, 0xFFF2F2F7, true);
         }
     }
 }

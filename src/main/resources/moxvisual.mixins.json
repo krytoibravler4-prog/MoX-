@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "moxvisual.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["HeldItemRendererMixin", "GameRendererMixin", "ParticleManagerAccessor"],
+  "client": ["HeldItemRendererMixin", "GameRendererMixin"],
   "injectors": {
     "defaultRequire": 0
   }

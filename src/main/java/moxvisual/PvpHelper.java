@@ -4,7 +4,6 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
-import moxvisual.mixin.ParticleManagerAccessor;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,7 +28,7 @@ public final class PvpHelper {
         }
         if (m.getBool("nofire") && mc.player.isOnFire()) mc.player.setOnFire(false);
         if (m.getBool("noshake")) mc.player.hurtTime = 0;
-        if (m.getBool("noparticles")) ((ParticleManagerAccessor) mc.particleManager).moxvisual$clearParticles();
+        if (m.getBool("noparticles")) mc.particleManager.clearParticles();
 
         long now = System.currentTimeMillis();
         long life = m.getInt("pearltime") * 50L;
